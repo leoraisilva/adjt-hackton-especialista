@@ -8,6 +8,7 @@ public class DefaultAddressFactory implements AddressFactory {
                 .withCodigoMunicipao(codigoMunicipio)
                 .withLogradouro(logradouro)
                 .withComplemento(complemento)
+                .withBairro(bairro)
                 .withLocalidade(localidade)
                 .withEstado(estado)
                 .withUF(uf)

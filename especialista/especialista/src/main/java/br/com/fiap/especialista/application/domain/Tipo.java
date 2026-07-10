@@ -1,7 +1,7 @@
 package br.com.fiap.especialista.application.domain;
 
-public enum Mercado {
+public enum Tipo {
     GESTAO,
-    CLINICO,
-    EXAME
+    CLINICA_EXAME,
+    CLINICA_CONSULTA
 }

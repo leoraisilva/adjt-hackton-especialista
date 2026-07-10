@@ -2,7 +2,7 @@ package br.com.fiap.especialista.application.domain;
 
 public class Especializacao {
     private final String idEspecializacao;
-    private final Mercado tipo;
+    private final Tipo tipo;
     private final String area;
 
     public Especializacao(EspecializacaoBuilder builder) {
@@ -15,7 +15,7 @@ public class Especializacao {
         return idEspecializacao;
     }
 
-    public String getTipo() {
+    public Tipo getTipo() {
         return tipo;
     }
 
@@ -25,7 +25,7 @@ public class Especializacao {
 
     public static class EspecializacaoBuilder {
         private String idEspecializacao;
-        private String tipo;
+        private Tipo tipo;
         private String area;
 
         public EspecializacaoBuilder withIdEspecializacao(String idEspecializacao){
@@ -33,7 +33,7 @@ public class Especializacao {
             return this;
         }
 
-        public EspecializacaoBuilder withTipo(String tipo){
+        public EspecializacaoBuilder withTipo(Tipo tipo){
             this.tipo = tipo;
             return this;
         }

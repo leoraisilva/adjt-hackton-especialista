@@ -4,6 +4,8 @@ public class Especialista {
     private final String idEspecialista;
     private final Servico tipo;
     private final String nome;
+    private final String descricao;
+    private final Status condicao;
     private final Especializacao especializacao;
     private final Address endereco;
 
@@ -11,6 +13,8 @@ public class Especialista {
         this.idEspecialista = builder.idEspecialista;
         this.tipo = builder.tipo;
         this.nome = builder.nome;
+        this.descricao = builder.descricao;
+        this.condicao = builder.condicao;
         this.especializacao = builder.especializacao;
         this.endereco = builder.endereco;
     }
@@ -27,6 +31,14 @@ public class Especialista {
         return nome;
     }
 
+    public String getDescricao() {
+        return descricao;
+    }
+
+    public Status getCondicao() {
+        return condicao;
+    }
+
     public Especializacao getEspecializacao() {
         return especializacao;
     }
@@ -39,6 +51,8 @@ public class Especialista {
         private String idEspecialista;
         private Servico tipo;
         private String nome;
+        private String descricao;
+        private Status condicao;
         private Especializacao especializacao;
         private Address endereco;
 
@@ -54,6 +68,16 @@ public class Especialista {
 
         public EspecialistaBuilder withNome(String nome) {
             this.nome = nome;
+            return this;
+        }
+
+        public EspecialistaBuilder withDescricao(String descricao) {
+            this.descricao = descricao;
+            return this;
+        }
+
+        public EspecialistaBuilder withCondicao(Status condicao) {
+            this.condicao = condicao;
             return this;
         }
 
