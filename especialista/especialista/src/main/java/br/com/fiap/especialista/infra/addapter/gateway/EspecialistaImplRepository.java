@@ -22,17 +22,13 @@ import java.util.UUID;
 
 @Service
 public class EspecialistaImplRepository implements EspecialistaRepository {
-    private final IAddressMapper addressMapper;
     private final IEspecialistaMapper especialistaMapper;
-    private final IEspecializacaoMapper especializacaoMapper;
     private final AddressJPARepository addressJPARepository;
     private final EspecialistaJPARepository especialistaJPARepository;
     private final EspecializacaoJPARepository especializacaoJPARepository;
 
-    public EspecialistaImplRepository(IAddressMapper addressMapper, IEspecialistaMapper especialistaMapper, IEspecializacaoMapper especializacaoMapper, AddressJPARepository addressJPARepository, EspecialistaJPARepository especialistaJPARepository, EspecializacaoJPARepository especializacaoJPARepository) {
-        this.addressMapper = addressMapper;
+    public EspecialistaImplRepository(IEspecialistaMapper especialistaMapper, AddressJPARepository addressJPARepository, EspecialistaJPARepository especialistaJPARepository, EspecializacaoJPARepository especializacaoJPARepository) {
         this.especialistaMapper = especialistaMapper;
-        this.especializacaoMapper = especializacaoMapper;
         this.addressJPARepository = addressJPARepository;
         this.especialistaJPARepository = especialistaJPARepository;
         this.especializacaoJPARepository = especializacaoJPARepository;

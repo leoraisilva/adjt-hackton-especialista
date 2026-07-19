@@ -60,8 +60,8 @@ public class EspecialistaConfig {
     }
 
     @Bean
-    EspecialistaRepository especialistaRepository(IAddressMapper addressMapper, IEspecialistaMapper especialistaMapper, IEspecializacaoMapper especializacaoMapper, AddressJPARepository addressJPARepository, EspecialistaJPARepository especialistaJPARepository, EspecializacaoJPARepository especializacaoJPARepository) {
-        return new EspecialistaImplRepository(addressMapper, especialistaMapper, especializacaoMapper, addressJPARepository,  especialistaJPARepository, especializacaoJPARepository);
+    EspecialistaRepository especialistaRepository(IEspecialistaMapper especialistaMapper, AddressJPARepository addressJPARepository, EspecialistaJPARepository especialistaJPARepository, EspecializacaoJPARepository especializacaoJPARepository) {
+        return new EspecialistaImplRepository(especialistaMapper, addressJPARepository,  especialistaJPARepository, especializacaoJPARepository);
     }
 
     @Bean
