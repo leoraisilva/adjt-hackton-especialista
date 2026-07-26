@@ -1,0 +1,247 @@
+openapi: 3.0.3
+
+info:
+  title: API Especialistas
+  description: API responsável pelo gerenciamento de especialistas.
+  version: 1.0.0
+
+servers:
+  - url: http://localhost:8081
+
+tags:
+  - name: Especialista
+    description: Operações relacionadas aos especialistas
+
+paths:
+
+  /api/v1/especialista/listar:
+    get:
+      tags:
+        - Especialista
+      summary: Listar especialistas
+      operationId: listarEspecialistas
+      responses:
+        '200':
+          description: Lista de especialistas.
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/EspecialistaResponse'
+
+  /api/v1/especialista/buscar/{idEspecialista}:
+    get:
+      tags:
+        - Especialista
+      summary: Buscar especialista por ID
+      operationId: buscarEspecialista
+      parameters:
+        - name: idEspecialista
+          in: path
+          required: true
+          description: Identificador do especialista
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Especialista encontrado.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/EspecialistaResponse'
+
+        '404':
+          description: Especialista não encontrado.
+
+  /api/v1/especialista/localizar/{cep}:
+    get:
+      tags:
+        - Especialista
+      summary: Localizar especialistas por CEP
+      operationId: localizarEspecialista
+      parameters:
+        - name: cep
+          in: path
+          required: true
+          description: CEP utilizado na busca
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Lista de especialistas encontrados.
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/EspecialistaResponse'
+
+  /api/v1/especialista/cadastrar:
+    post:
+      tags:
+        - Especialista
+      summary: Cadastrar especialista
+      operationId: cadastrarEspecialista
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/EspecialistaRequest'
+      responses:
+        '200':
+          description: Especialista cadastrado com sucesso.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/EspecialistaResponse'
+
+  /api/v1/especialista/atualizar:
+    put:
+      tags:
+        - Especialista
+      summary: Atualizar especialista
+      operationId: atualizarEspecialista
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/EspecialistaResponse'
+      responses:
+        '200':
+          description: Especialista atualizado com sucesso.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/EspecialistaResponse'
+
+  /api/v1/especialista/desativar/{idEspecialista}:
+    delete:
+      tags:
+        - Especialista
+      summary: Desativar especialista
+      operationId: desativarEspecialista
+      parameters:
+        - name: idEspecialista
+          in: path
+          required: true
+          description: Identificador do especialista
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Especialista desativado com sucesso.
+
+        '404':
+          description: Especialista não encontrado.
+
+components:
+
+  schemas:
+
+    EspecialistaRequest:
+      type: object
+      required:
+        - tipo
+        - nome
+        - especializacao
+        - endereco
+      properties:
+        tipo:
+          type: string
+          example: Médico
+
+        nome:
+          type: string
+          example: João da Silva
+
+        descricao:
+          type: string
+          example: Especialista em Cardiologia
+
+        condicao:
+          type: string
+          example: Ativo
+
+        especializacao:
+          $ref: '#/components/schemas/Especializacao'
+
+        endereco:
+          $ref: '#/components/schemas/Endereco'
+
+    EspecialistaResponse:
+      type: object
+      properties:
+        idEspecialista:
+          type: string
+          example: "1"
+
+        tipo:
+          type: string
+
+        nome:
+          type: string
+
+        descricao:
+          type: string
+
+        condicao:
+          type: string
+
+        especializacao:
+          $ref: '#/components/schemas/Especializacao'
+
+        endereco:
+          $ref: '#/components/schemas/Endereco'
+
+    Especializacao:
+      type: object
+      properties:
+        idEspecializacao:
+          type: string
+          example: "10"
+
+        tipo:
+          type: string
+          example: Médica
+
+        area:
+          type: string
+          example: Cardiologia
+
+    Endereco:
+      type: object
+      properties:
+        cep:
+          type: string
+          example: "01001000"
+
+        codigoMunicipio:
+          type: string
+          example: "3550308"
+
+        logradouro:
+          type: string
+          example: Avenida Paulista
+
+        complemento:
+          type: string
+          example: Sala 101
+
+        bairro:
+          type: string
+          example: Bela Vista
+
+        localidade:
+          type: string
+          example: São Paulo
+
+        estado:
+          type: string
+          example: São Paulo
+
+        uf:
+          type: string
+          example: SP

@@ -82,7 +82,7 @@ public class EspecialistaImplRepository implements EspecialistaRepository {
     public Especialista atualizar(Especialista especialista) {
         var especialistacaoEntity = especializacaoJPARepository.findById(especialista.getEspecializacao().getIdEspecializacao()).orElse(new EspecializacaoEntity());
         especialistacaoEntity.setIdEspecializacao(especialista.getEspecializacao().getIdEspecializacao());
-        especialistacaoEntity.setTipo(especialista.getTipo().name());
+        especialistacaoEntity.setTipo(especialista.getEspecializacao().getTipo().name());
         especialistacaoEntity.setArea(especialista.getEspecializacao().getArea());
         especialistacaoEntity = especializacaoJPARepository.save(especialistacaoEntity);
 
@@ -111,7 +111,7 @@ public class EspecialistaImplRepository implements EspecialistaRepository {
     @Transactional
     public Especialista desativar(String idEspecialista) {
         var especialistaEntity = especialistaJPARepository.findById(idEspecialista).orElseThrow(() -> new RuntimeException("Erro ao desativar especialista"));
-        especialistaEntity.setCondicao(Status.REPROVADO.name());
+        especialistaEntity.setCondicao(Status.INATIVO.name());
         return especialistaMapper.toDomain(especialistaJPARepository.save(especialistaEntity));
     }
 
