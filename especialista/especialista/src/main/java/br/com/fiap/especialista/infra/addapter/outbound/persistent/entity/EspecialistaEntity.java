@@ -6,6 +6,8 @@ import br.com.fiap.especialista.application.domain.Servico;
 import br.com.fiap.especialista.application.domain.Status;
 import jakarta.persistence.*;
 
+import java.time.LocalDateTime;
+
 @Entity
 @Table(name = "especialista_tb")
 public class EspecialistaEntity {
@@ -26,8 +28,14 @@ public class EspecialistaEntity {
     @ManyToOne(fetch = FetchType.EAGER)
     @JoinColumn(name = "cep")
     private AddressEntity endereco;
+    @Column(name = "inicio_atendimento")
+    private LocalDateTime inicioAtendimento;
+    @Column(name = "fim_atendimento")
+    private LocalDateTime fimAtendimento;
+    @Column(name = "disponibilidade")
+    private long disponibilidade;
 
-    public EspecialistaEntity(String idEspecialista, String tipo, String nome, String descricao, String condicao, EspecializacaoEntity especializacao, AddressEntity endereco) {
+    public EspecialistaEntity(String idEspecialista, String tipo, String nome, String descricao, String condicao, EspecializacaoEntity especializacao, AddressEntity endereco, LocalDateTime inicioAtendimento, LocalDateTime fimAtendimento, long disponibilidade) {
         this.idEspecialista = idEspecialista;
         this.tipo = tipo;
         this.nome = nome;
@@ -35,6 +43,9 @@ public class EspecialistaEntity {
         this.condicao = condicao;
         this.especializacao = especializacao;
         this.endereco = endereco;
+        this.inicioAtendimento = inicioAtendimento;
+        this.fimAtendimento = fimAtendimento;
+        this.disponibilidade = disponibilidade;
     }
 
     public EspecialistaEntity() {}
@@ -93,5 +104,29 @@ public class EspecialistaEntity {
 
     public void setEndereco(AddressEntity endereco) {
         this.endereco = endereco;
+    }
+
+    public LocalDateTime getInicioAtendimento() {
+        return inicioAtendimento;
+    }
+
+    public void setInicioAtendimento(LocalDateTime inicioAtendimento) {
+        this.inicioAtendimento = inicioAtendimento;
+    }
+
+    public LocalDateTime getFimAtendimento() {
+        return fimAtendimento;
+    }
+
+    public void setFimAtendimento(LocalDateTime fimAtendimento) {
+        this.fimAtendimento = fimAtendimento;
+    }
+
+    public long getDisponibilidade() {
+        return disponibilidade;
+    }
+
+    public void setDisponibilidade(long disponibilidade) {
+        this.disponibilidade = disponibilidade;
     }
 }

@@ -4,7 +4,9 @@ import br.com.fiap.especialista.application.domain.Especialista;
 import br.com.fiap.especialista.application.domain.Servico;
 import br.com.fiap.especialista.application.domain.Status;
 
-public record EspecialistaNovoDTO (String tipo, String nome, String descricao, String condicao, EspecializacaoDTO especializacao, AddressDTO endereco) {
+import java.time.LocalDateTime;
+
+public record EspecialistaNovoDTO (String tipo, String nome, String descricao, String condicao, EspecializacaoDTO especializacao, AddressDTO endereco, LocalDateTime inicioAtendimento, LocalDateTime fimAtendimento, long disponibilidade) {
     public static Especialista to (EspecialistaNovoDTO especialistaDTO) {
         return new Especialista.EspecialistaBuilder()
                 .withNome(especialistaDTO.nome())
@@ -13,6 +15,9 @@ public record EspecialistaNovoDTO (String tipo, String nome, String descricao, S
                 .withTipo(Servico.valueOf(especialistaDTO.tipo()))
                 .withEspecializacao(EspecializacaoDTO.to(especialistaDTO.especializacao()))
                 .withEndereco(AddressDTO.to(especialistaDTO.endereco()))
+                .withInicioAtendimento(especialistaDTO.inicioAtendimento())
+                .withFimAtendimento(especialistaDTO.fimAtendimento())
+                .withDisponibilidade(especialistaDTO.disponibilidade())
                 .build();
     }
 

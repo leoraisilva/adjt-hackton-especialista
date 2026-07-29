@@ -69,6 +69,9 @@ public class EspecialistaImplRepository implements EspecialistaRepository {
         especialistaEntity.setTipo(especialista.getTipo().name());
         especialistaEntity.setEndereco(addressEntity);
         especialistaEntity.setEspecializacao(especialistacaoEntity);
+        especialistaEntity.setInicioAtendimento(especialista.getInicioAtendimento());
+        especialistaEntity.setFimAtendimento(especialista.getFimAtendimento());
+        especialistaEntity.setDisponibilidade(especialista.getDisponibilidade());
         return especialistaMapper.toDomain(especialistaJPARepository.save(especialistaEntity));
     }
 
@@ -104,6 +107,9 @@ public class EspecialistaImplRepository implements EspecialistaRepository {
         especialistaEntity.setTipo(especialista.getTipo().name());
         especialistaEntity.setEndereco(addressEntity);
         especialistaEntity.setEspecializacao(especialistacaoEntity);
+        especialistaEntity.setInicioAtendimento(especialista.getInicioAtendimento());
+        especialistaEntity.setFimAtendimento(especialista.getFimAtendimento());
+        especialistaEntity.setDisponibilidade(especialista.getDisponibilidade());
         return especialistaMapper.toDomain(especialistaJPARepository.save(especialistaEntity));
     }
 

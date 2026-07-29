@@ -1,5 +1,7 @@
 package br.com.fiap.especialista.application.domain;
 
+import java.time.LocalDateTime;
+
 public class Especialista {
     private final String idEspecialista;
     private final Servico tipo;
@@ -8,6 +10,9 @@ public class Especialista {
     private final Status condicao;
     private final Especializacao especializacao;
     private final Address endereco;
+    private final LocalDateTime inicioAtendimento;
+    private final LocalDateTime fimAtendimento;
+    private final long disponibilidade;
 
     public Especialista(EspecialistaBuilder builder) {
         this.idEspecialista = builder.idEspecialista;
@@ -17,6 +22,9 @@ public class Especialista {
         this.condicao = builder.condicao;
         this.especializacao = builder.especializacao;
         this.endereco = builder.endereco;
+        this.inicioAtendimento = builder.inicioAtendimento;
+        this.fimAtendimento = builder.fimAtendimento;
+        this.disponibilidade = builder.disponibilidade;
     }
 
     public String getIdEspecialista() {
@@ -47,6 +55,18 @@ public class Especialista {
         return endereco;
     }
 
+    public LocalDateTime getInicioAtendimento() {
+        return inicioAtendimento;
+    }
+
+    public LocalDateTime getFimAtendimento() {
+        return fimAtendimento;
+    }
+
+    public long getDisponibilidade() {
+        return disponibilidade;
+    }
+
     public static class EspecialistaBuilder {
         private String idEspecialista;
         private Servico tipo;
@@ -55,6 +75,9 @@ public class Especialista {
         private Status condicao;
         private Especializacao especializacao;
         private Address endereco;
+        private LocalDateTime inicioAtendimento;
+        private LocalDateTime fimAtendimento;
+        private long disponibilidade;
 
         public EspecialistaBuilder withIdEspecialista(String idEspecialista) {
             this.idEspecialista = idEspecialista;
@@ -88,6 +111,21 @@ public class Especialista {
 
         public EspecialistaBuilder withEndereco(Address endereco) {
             this.endereco = endereco;
+            return this;
+        }
+
+        public EspecialistaBuilder withInicioAtendimento(LocalDateTime inicioAtendimento) {
+            this.inicioAtendimento = inicioAtendimento;
+            return this;
+        }
+
+        public EspecialistaBuilder withFimAtendimento(LocalDateTime fimAtendimento) {
+            this.fimAtendimento = fimAtendimento;
+            return this;
+        }
+
+        public EspecialistaBuilder withDisponibilidade(long disponibilidade) {
+            this.disponibilidade = disponibilidade;
             return this;
         }
 
