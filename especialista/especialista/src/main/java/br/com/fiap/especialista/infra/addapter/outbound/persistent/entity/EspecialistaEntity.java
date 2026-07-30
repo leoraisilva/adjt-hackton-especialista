@@ -7,6 +7,7 @@ import br.com.fiap.especialista.application.domain.Status;
 import jakarta.persistence.*;
 
 import java.time.LocalDateTime;
+import java.util.List;
 
 @Entity
 @Table(name = "especialista_tb")
@@ -32,10 +33,12 @@ public class EspecialistaEntity {
     private LocalDateTime inicioAtendimento;
     @Column(name = "fim_atendimento")
     private LocalDateTime fimAtendimento;
+    @Column(name = "lista_atendimento")
+    private List<LocalDateTime> listaAtendimento;
     @Column(name = "disponibilidade")
     private long disponibilidade;
 
-    public EspecialistaEntity(String idEspecialista, String tipo, String nome, String descricao, String condicao, EspecializacaoEntity especializacao, AddressEntity endereco, LocalDateTime inicioAtendimento, LocalDateTime fimAtendimento, long disponibilidade) {
+    public EspecialistaEntity(String idEspecialista, String tipo, String nome, String descricao, String condicao, EspecializacaoEntity especializacao, AddressEntity endereco, LocalDateTime inicioAtendimento, LocalDateTime fimAtendimento, List<LocalDateTime> listaAtendimento, long disponibilidade) {
         this.idEspecialista = idEspecialista;
         this.tipo = tipo;
         this.nome = nome;
@@ -45,6 +48,7 @@ public class EspecialistaEntity {
         this.endereco = endereco;
         this.inicioAtendimento = inicioAtendimento;
         this.fimAtendimento = fimAtendimento;
+        this.listaAtendimento = listaAtendimento;
         this.disponibilidade = disponibilidade;
     }
 
@@ -120,6 +124,14 @@ public class EspecialistaEntity {
 
     public void setFimAtendimento(LocalDateTime fimAtendimento) {
         this.fimAtendimento = fimAtendimento;
+    }
+
+    public List<LocalDateTime> getListaAtendimento() {
+        return listaAtendimento;
+    }
+
+    public void setListaAtendimento(List<LocalDateTime> listaAtendimento) {
+        this.listaAtendimento = listaAtendimento;
     }
 
     public long getDisponibilidade() {

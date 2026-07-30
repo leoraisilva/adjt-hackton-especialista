@@ -56,6 +56,7 @@ public class Mapper implements IEspecializacaoMapper, IAddressMapper, IEspeciali
                 toDomain(especialistaEntity.getEndereco()),
                 especialistaEntity.getInicioAtendimento(),
                 especialistaEntity.getFimAtendimento(),
+                especialistaEntity.getListaAtendimento(),
                 especialistaEntity.getDisponibilidade()
         );
     }
@@ -72,6 +73,7 @@ public class Mapper implements IEspecializacaoMapper, IAddressMapper, IEspeciali
                 toEntity(especialista.getEndereco()),
                 especialista.getInicioAtendimento(),
                 especialista.getInicioAtendimento(),
+                especialista.getListaAtendimento(),
                 especialista.getDisponibilidade()
         );
     }

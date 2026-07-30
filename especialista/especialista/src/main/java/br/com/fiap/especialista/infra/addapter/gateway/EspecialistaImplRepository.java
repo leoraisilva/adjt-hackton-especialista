@@ -131,11 +131,35 @@ public class EspecialistaImplRepository implements EspecialistaRepository {
     @Override
     public List<Especialista> localizar(String cep) {
         var addressEntity = addressJPARepository.findById(cep).orElseThrow(() -> new RuntimeException("Erro ao localizar endereco"));
-        return especialistaJPARepository.findAll().stream()
-                .filter(esp -> esp.getEndereco().getCep().equals(cep))
+        var especialistas = especialistaJPARepository.findAll();
+
+       var especialistasEntity = especialistas.stream()
+                .filter(c -> c.getEndereco().getCep().equals(addressEntity.getCep()))
                 .map(especialistaMapper::toDomain)
                 .toList();
 
+        if (!especialistasEntity.isEmpty()) return especialistasEntity;
+
+        especialistasEntity = especialistas.stream()
+                .filter(c -> c.getEndereco().getBairro().equals(addressEntity.getBairro()))
+                .map(especialistaMapper::toDomain)
+                .toList();
+
+        if (!especialistasEntity.isEmpty()) return especialistasEntity;
+
+        especialistasEntity = especialistas.stream()
+                .filter(c -> c.getEndereco().getCodigoMunicipio().equals(addressEntity.getCodigoMunicipio()))
+                .map(especialistaMapper::toDomain)
+                .toList();
+
+        if (!especialistasEntity.isEmpty()) return especialistasEntity;
+
+        especialistasEntity = especialistas.stream()
+                .filter(c -> c.getEndereco().getUf().equals(addressEntity.getUf()))
+                .map(especialistaMapper::toDomain)
+                .toList();
+
+        return especialistasEntity;
     }
 
 }

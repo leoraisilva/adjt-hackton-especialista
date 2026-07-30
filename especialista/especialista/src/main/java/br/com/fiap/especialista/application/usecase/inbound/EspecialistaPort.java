@@ -6,6 +6,7 @@ import br.com.fiap.especialista.application.usecase.inbound.buscar.BuscarOutput;
 import br.com.fiap.especialista.application.usecase.inbound.cadastrar.CadastrarInput;
 import br.com.fiap.especialista.application.usecase.inbound.cadastrar.CadastrarOutput;
 import br.com.fiap.especialista.application.usecase.inbound.desativar.DesativarOutput;
+import br.com.fiap.especialista.application.usecase.inbound.examinar.ExaminarOutput;
 import br.com.fiap.especialista.application.usecase.inbound.listar.ListarOutput;
 import br.com.fiap.especialista.application.usecase.inbound.localizar.LocalizarOutput;
 
@@ -18,4 +19,5 @@ public interface EspecialistaPort {
     DesativarOutput desativar (String especialista);
     List<ListarOutput> listar ();
     List<LocalizarOutput> localizar (String cep);
+    List<ExaminarOutput> examinar (String especializacao);
 }

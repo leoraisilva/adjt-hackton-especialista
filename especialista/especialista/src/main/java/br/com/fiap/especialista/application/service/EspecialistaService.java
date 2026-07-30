@@ -7,6 +7,7 @@ import br.com.fiap.especialista.application.usecase.inbound.buscar.BuscarOutput;
 import br.com.fiap.especialista.application.usecase.inbound.cadastrar.CadastrarInput;
 import br.com.fiap.especialista.application.usecase.inbound.cadastrar.CadastrarOutput;
 import br.com.fiap.especialista.application.usecase.inbound.desativar.DesativarOutput;
+import br.com.fiap.especialista.application.usecase.inbound.examinar.ExaminarOutput;
 import br.com.fiap.especialista.application.usecase.inbound.listar.ListarOutput;
 import br.com.fiap.especialista.application.usecase.inbound.localizar.LocalizarOutput;
 import br.com.fiap.especialista.application.usecase.outbound.EspecialistaRepository;
@@ -52,5 +53,10 @@ public class EspecialistaService implements EspecialistaPort {
         return repository.localizar(cep).stream()
                 .map(LocalizarOutput::from)
                 .toList();
+    }
+
+    @Override
+    public List<ExaminarOutput> examinar(String especializacao) {
+        return ;
     }
 }

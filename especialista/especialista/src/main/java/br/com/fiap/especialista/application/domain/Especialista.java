@@ -1,6 +1,7 @@
 package br.com.fiap.especialista.application.domain;
 
 import java.time.LocalDateTime;
+import java.util.List;
 
 public class Especialista {
     private final String idEspecialista;
@@ -12,6 +13,7 @@ public class Especialista {
     private final Address endereco;
     private final LocalDateTime inicioAtendimento;
     private final LocalDateTime fimAtendimento;
+    private final List<LocalDateTime> listaAtendimento;
     private final long disponibilidade;
 
     public Especialista(EspecialistaBuilder builder) {
@@ -24,6 +26,7 @@ public class Especialista {
         this.endereco = builder.endereco;
         this.inicioAtendimento = builder.inicioAtendimento;
         this.fimAtendimento = builder.fimAtendimento;
+        this.listaAtendimento = builder.listaAtendimento;
         this.disponibilidade = builder.disponibilidade;
     }
 
@@ -63,6 +66,10 @@ public class Especialista {
         return fimAtendimento;
     }
 
+    public List<LocalDateTime> getListaAtendimento() {
+        return listaAtendimento;
+    }
+
     public long getDisponibilidade() {
         return disponibilidade;
     }
@@ -77,6 +84,7 @@ public class Especialista {
         private Address endereco;
         private LocalDateTime inicioAtendimento;
         private LocalDateTime fimAtendimento;
+        private List<LocalDateTime> listaAtendimento;
         private long disponibilidade;
 
         public EspecialistaBuilder withIdEspecialista(String idEspecialista) {
@@ -121,6 +129,11 @@ public class Especialista {
 
         public EspecialistaBuilder withFimAtendimento(LocalDateTime fimAtendimento) {
             this.fimAtendimento = fimAtendimento;
+            return this;
+        }
+
+        public EspecialistaBuilder withListaAtendimento(List<LocalDateTime> listaAtendimento) {
+            this.listaAtendimento = listaAtendimento;
             return this;
         }
 
