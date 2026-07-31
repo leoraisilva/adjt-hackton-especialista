@@ -57,6 +57,8 @@ public class EspecialistaService implements EspecialistaPort {
 
     @Override
     public List<ExaminarOutput> examinar(String especializacao) {
-        return ;
+        return repository.examinar(especializacao).stream()
+                .map(ExaminarOutput::from)
+                .toList();
     }
 }

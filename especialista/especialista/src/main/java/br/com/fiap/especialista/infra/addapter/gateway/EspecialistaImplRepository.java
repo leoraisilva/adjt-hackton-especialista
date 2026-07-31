@@ -162,4 +162,12 @@ public class EspecialistaImplRepository implements EspecialistaRepository {
         return especialistasEntity;
     }
 
+    @Override
+    public List<Especialista> examinar(String especializacao) {
+        var especialistaEntity = especialistaJPARepository.findAll();
+        return especialistaEntity.stream()
+                .filter(e -> e.getEspecializacao().getArea().equals(especializacao))
+                .map(especialistaMapper::toDomain)
+                .toList();
+    }
 }

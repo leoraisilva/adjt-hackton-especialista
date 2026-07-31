@@ -7,6 +7,7 @@ import br.com.fiap.especialista.application.usecase.inbound.atualizar.Atualizar;
 import br.com.fiap.especialista.application.usecase.inbound.buscar.Buscar;
 import br.com.fiap.especialista.application.usecase.inbound.cadastrar.Cadastrar;
 import br.com.fiap.especialista.application.usecase.inbound.desativar.Desativar;
+import br.com.fiap.especialista.application.usecase.inbound.examinar.Examinar;
 import br.com.fiap.especialista.application.usecase.inbound.listar.Listar;
 import br.com.fiap.especialista.application.usecase.inbound.localizar.Localizar;
 import br.com.fiap.especialista.application.usecase.outbound.EspecialistaRepository;
@@ -47,6 +48,11 @@ public class EspecialistaConfig {
     @Bean
     Localizar localizar(EspecialistaPort especialistaPort) {
         return new Localizar(especialistaPort);
+    }
+
+    @Bean
+    Examinar examinar(EspecialistaPort especialistaPort) {
+        return new Examinar(especialistaPort);
     }
 
     @Bean

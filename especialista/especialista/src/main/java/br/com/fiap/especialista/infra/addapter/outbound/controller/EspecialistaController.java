@@ -10,6 +10,8 @@ import br.com.fiap.especialista.application.usecase.inbound.cadastrar.CadastrarI
 import br.com.fiap.especialista.application.usecase.inbound.cadastrar.CadastrarOutput;
 import br.com.fiap.especialista.application.usecase.inbound.desativar.Desativar;
 import br.com.fiap.especialista.application.usecase.inbound.desativar.DesativarOutput;
+import br.com.fiap.especialista.application.usecase.inbound.examinar.Examinar;
+import br.com.fiap.especialista.application.usecase.inbound.examinar.ExaminarOutput;
 import br.com.fiap.especialista.application.usecase.inbound.listar.Listar;
 import br.com.fiap.especialista.application.usecase.inbound.listar.ListarOutput;
 import br.com.fiap.especialista.application.usecase.inbound.localizar.Localizar;
@@ -31,14 +33,16 @@ public class EspecialistaController {
     private final Desativar desativar;
     private final Listar listar;
     private final Localizar localizar;
+    private final Examinar examinar;
 
-    public EspecialistaController(Atualizar atualizar, Buscar buscar, Cadastrar cadastrar, Desativar desativar, Listar listar, Localizar localizar) {
+    public EspecialistaController(Atualizar atualizar, Buscar buscar, Cadastrar cadastrar, Desativar desativar, Listar listar, Localizar localizar, Examinar examinar) {
         this.atualizar = atualizar;
         this.buscar = buscar;
         this.cadastrar = cadastrar;
         this.desativar = desativar;
         this.listar = listar;
         this.localizar = localizar;
+        this.examinar = examinar;
     }
 
     @GetMapping("/listar")
@@ -69,6 +73,11 @@ public class EspecialistaController {
     @PostMapping("/cadastrar")
     public ResponseEntity<CadastrarOutput> cadastrar(@RequestBody EspecialistaNovoDTO especialista) {
         return ResponseEntity.status(HttpStatus.CREATED).body(cadastrar.cadastrar(CadastrarInput.from(EspecialistaNovoDTO.to(especialista))));
+    }
+
+    @GetMapping("/examinar/{especializacao}")
+    public ResponseEntity<List<ExaminarOutput>> examinar (@PathVariable(value = "especializacao") String especializacao) {
+        return ResponseEntity.status(HttpStatus.OK).body(examinar.examinar(especializacao));
     }
 
 }
