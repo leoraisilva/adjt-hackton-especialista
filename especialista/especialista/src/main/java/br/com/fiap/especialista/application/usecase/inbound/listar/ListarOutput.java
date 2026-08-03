@@ -2,7 +2,10 @@ package br.com.fiap.especialista.application.usecase.inbound.listar;
 
 import br.com.fiap.especialista.application.domain.*;
 
-public record ListarOutput (String idEspecialista, Servico tipo, String nome, String descricao, Status condicao, Especializacao especializacao, Address endereco) {
+import java.time.LocalDateTime;
+import java.util.List;
+
+public record ListarOutput (String idEspecialista, Servico tipo, String nome, String descricao, Status condicao, Especializacao especializacao, Address endereco, LocalDateTime inicioAtendimento, LocalDateTime fimAtendimento, List<LocalDateTime> listaAtendimento, long disponibilidade) {
     public static Especialista to (ListarOutput output){
         return new Especialista.EspecialistaBuilder()
                 .withIdEspecialista(output.idEspecialista())
@@ -12,6 +15,10 @@ public record ListarOutput (String idEspecialista, Servico tipo, String nome, St
                 .withCondicao(output.condicao())
                 .withEspecializacao(output.especializacao())
                 .withEndereco(output.endereco())
+                .withInicioAtendimento(output.inicioAtendimento())
+                .withFimAtendimento(output.fimAtendimento())
+                .withListaAtendimento(output.listaAtendimento())
+                .withDisponibilidade(output.disponibilidade())
                 .build();
     }
 
@@ -23,7 +30,11 @@ public record ListarOutput (String idEspecialista, Servico tipo, String nome, St
                 domain.getDescricao(),
                 domain.getCondicao(),
                 domain.getEspecializacao(),
-                domain.getEndereco()
+                domain.getEndereco(),
+                domain.getInicioAtendimento(),
+                domain.getFimAtendimento(),
+                domain.getListaAtendimento(),
+                domain.getDisponibilidade()
         );
     }
 }

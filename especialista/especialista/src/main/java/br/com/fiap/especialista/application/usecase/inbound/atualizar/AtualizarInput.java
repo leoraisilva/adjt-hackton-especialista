@@ -3,7 +3,10 @@ package br.com.fiap.especialista.application.usecase.inbound.atualizar;
 import br.com.fiap.especialista.application.domain.*;
 import br.com.fiap.especialista.application.usecase.inbound.cadastrar.CadastrarInput;
 
-public record AtualizarInput(String idEspecialista, Servico tipo, String nome, String descricao, Status condicao, Especializacao especializacao, Address endereco) {
+import java.time.LocalDateTime;
+import java.util.List;
+
+public record AtualizarInput(String idEspecialista, Servico tipo, String nome, String descricao, Status condicao, Especializacao especializacao, Address endereco, LocalDateTime inicioAtendimento, LocalDateTime fimAtendimento, List<LocalDateTime> listaAtendimento, long disponibilidade) {
     public static  AtualizarInput from (Especialista domain) {
         return new AtualizarInput(
                 domain.getIdEspecialista(),
@@ -12,7 +15,11 @@ public record AtualizarInput(String idEspecialista, Servico tipo, String nome, S
                 domain.getDescricao(),
                 domain.getCondicao(),
                 domain.getEspecializacao(),
-                domain.getEndereco()
+                domain.getEndereco(),
+                domain.getInicioAtendimento(),
+                domain.getFimAtendimento(),
+                domain.getListaAtendimento(),
+                domain.getDisponibilidade()
         );
     }
 
@@ -25,6 +32,10 @@ public record AtualizarInput(String idEspecialista, Servico tipo, String nome, S
                 .withCondicao(input.condicao())
                 .withEspecializacao(input.especializacao())
                 .withEndereco(input.endereco())
+                .withInicioAtendimento(input.inicioAtendimento())
+                .withFimAtendimento(input.fimAtendimento())
+                .withListaAtendimento(input.listaAtendimento())
+                .withDisponibilidade(input.disponibilidade())
                 .build();
     }
 }
